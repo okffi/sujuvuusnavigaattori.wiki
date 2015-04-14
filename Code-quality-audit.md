@@ -6,7 +6,9 @@ etranger and haphut examined the client code of sujuvuusnavigaattori for quality
 4. Dividing the code into modules has to be more consistent and predictable. Interfaces need to be defined. Some suggestions: MapControl for touching the map and Place for autocomplete results, POIs and previously visited addresses.
 5. Code needs to have more separation of concerns, separating network I/O, user interaction and DOM manipulation from logic.
 6. Data types describing the same kind of real world objects or concerns should be uniform when used in event or message passing across all modules. For example LocalRoute.js and OpenTripPlanner results, if used, should be transformed into a uniform format.
-7. Data type for all geometry or geography objects could be the one defined by the main map library, i.e. LatLng for Leaflet or Google Maps. That would allow easy visualization if needed and often map libraries have a (small) GIS toolset available, as well. For example the geographic results from OpenTripPlanner are not currently cleanly transformed into LatLngs before handling.
+7. Updated on 2015-04-14: [Turf](https://github.com/Turfjs/turf) uses GeoJSON as the interchange format. All relevant map libraries understand GeoJSON. Perhaps the data format for geometrical and geographical objects should be GeoJSON.
+
+   ~~Data type for all geometry or geography objects could be the one defined by the main map library, i.e. LatLng for Leaflet or Google Maps. That would allow easy visualization if needed and often map libraries have a (small) GIS toolset available, as well. For example the geographic results from OpenTripPlanner are not currently cleanly transformed into LatLngs before handling.~~
 8. Move as much code into pure functions as possible.
 9. If a function performs several tasks, it should be split into several functions.
 10. Name of the function should contain a verb describing its primary purpose.
